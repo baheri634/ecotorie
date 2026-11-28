@@ -860,24 +860,28 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
         var s=Math.max(W/iw,H/ih),dw=iw*s,dh=ih*s,ox=(W-dw)*.5,oy=(H-dh)*.4,k=Math.min(1,480/W);
         var cv=document.createElement('canvas');cv.width=Math.round(W*k);cv.height=Math.round(H*k);
         var cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,ox*k,oy*k,dw*k,dh*k);
-        var a=parseFloat(getComputedStyle(hero).getPropertyValue('--hero-shade'))||.44,hr=hero.getBoundingClientRect(),L=[];
+        var a0=.44,hr=hero.getBoundingClientRect(),px=[];
         parts.forEach(function(el){
           var r=el.getBoundingClientRect(),x=Math.max(0,Math.floor((r.left-hr.left)*k)),y=Math.max(0,Math.floor((r.top-hr.top)*k)),
               w=Math.min(cv.width-x,Math.ceil(r.width*k)),h=Math.min(cv.height-y,Math.ceil(r.height*k)); if(w<1||h<1) return;
           var d=cx.getImageData(x,y,w,h).data;
-          for(var i=0;i<d.length;i+=8){
-            var R=d[i]*(1-a)+19*a,G=d[i+1]*(1-a)+19*a,B=d[i+2]*(1-a)+19*a;
-            L.push(.2126*lin(R)+.7152*lin(G)+.0722*lin(B));
-          }
+          for(var i=0;i<d.length;i+=8) px.push(d[i],d[i+1],d[i+2]);
         });
-        if(!L.length) return;
-        L.sort(function(p,q){return p-q});
-        var hi=L[Math.floor(L.length*.95)],lo=L[Math.floor(L.length*.05)],
-            cw=1.05/(hi+.05),cb=(lo+.05)/(.0065+.05); // near-black #131313 has luminance about .0065
-        var dark=cb>cw;
+        if(!px.length) return;
+        // Worst case: the brightest 5% of pixels for white text, the darkest 5% for dark text
+        function score(a){
+          var L=[];
+          for(var i=0;i<px.length;i+=3) L.push(.2126*lin(px[i]*(1-a)+19*a)+.7152*lin(px[i+1]*(1-a)+19*a)+.0722*lin(px[i+2]*(1-a)+19*a));
+          L.sort(function(p,q){return p-q});
+          return {w:1.05/(L[Math.floor(L.length*.95)]+.05),b:(L[Math.floor(L.length*.05)]+.05)/(.0065+.05)}; // near-black #131313 has luminance about .0065
+        }
+        var a=a0,sc=score(a),dark=sc.b>sc.w;
+        // White text: deepen the overlay in small steps until small text clears WCAG AA (4.5:1), capped at .6
+        while(!dark&&sc.w<4.5&&a<.6){a=Math.min(.6,a+.02);sc=score(a)}
+        hero.style.setProperty('--hero-shade',a.toFixed(2));
         hero.style.setProperty('--hero-ink',dark?'#131313':'#fff');
         hero.classList.toggle('is-ink-dark',dark);
-        hero.dataset.inkRatio=(dark?cb:cw).toFixed(2);
+        hero.dataset.inkRatio=(dark?sc.b:sc.w).toFixed(2);
       }catch(e){} // keep white on the darkened overlay
     }
     if(img.complete) run(); else img.addEventListener('load',run);
