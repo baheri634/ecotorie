@@ -176,15 +176,16 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 .enquiry-sec{background:#f6f3ee;border-top:1px solid var(--text-lightest);padding:calc(var(--space)*.7) 0}
 .enquiry{display:grid;grid-template-columns:1fr 1fr;gap:40px 80px;align-items:start}
 .enquiry-sec .form-more{margin-bottom:0}
-.enquiry__submit{grid-column:1/-1;text-align:center;border-top:1px solid var(--text-lightest);padding-top:32px}
-.enquiry__submit .btn{min-width:220px}
-.enquiry__submit .success{background:#fff;max-width:560px;margin:18px auto 0}
+.enquiry__submit{margin-top:8px}
+.enquiry__submit .btn{display:block;width:100%}
+.enquiry__submit .form-note{text-align:center}
+.enquiry__submit .success{background:#fff}
 .enquiry__intro a{color:var(--text);text-underline-offset:3px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
 .field label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-light);line-height:1.6}
 .field input,.field select,.field textarea{font:inherit;font-size:13.2px;color:var(--text);background:#fff;border:1px solid var(--text-lightest);border-radius:9px;padding:11px 14px;min-height:46px;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
-.field select{background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23131313' stroke-width='1.2'/%3E%3C/svg%3E");background-position:right 16px center;background-size:12px 8px;background-repeat:no-repeat;padding-right:40px}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--text)}
 .field textarea{min-height:120px;resize:vertical}
 .field [aria-invalid="true"]{border-color:#C00000}
@@ -732,12 +733,12 @@ html.pl-on .pl{display:flex}
           <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
           <div class="field"><label for="f-msg">Order details</label><textarea id="f-msg" name="message" placeholder="Styles, materials, colours, branding, target price"></textarea></div>
         </details>
+        <div class="enquiry__submit">
+          <button class="btn btn--solid" type="submit">Send Enquiry</button>
+          <p class="form-note">We use your details only to respond to this enquiry.</p>
+          <div class="success" id="success" role="status">Thank you. Your enquiry has been received and our team will be in touch shortly.</div>
+        </div>
       </form>
-      <div class="enquiry__submit">
-        <button class="btn btn--solid" type="submit" form="quote">Send Enquiry</button>
-        <p class="form-note">We use your details only to respond to this enquiry.</p>
-        <div class="success" id="success" role="status">Thank you. Your enquiry has been received and our team will be in touch shortly.</div>
-      </div>
     </div>
   </section>
 
