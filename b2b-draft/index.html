@@ -272,8 +272,8 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 .tabs::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:var(--text);transition:transform .35s cubic-bezier(.4,0,.2,1)}
 .tabs:has(#t-bulk[aria-selected="true"])::before{transform:translateX(100%)}
 .tab{position:relative;z-index:1;flex:1 1 0;min-width:132px;box-shadow:none;background:transparent;transition:color .35s}
-.tab:hover{background:transparent}
-.tab[aria-selected="true"]{color:#fff}
+.tab:hover{background:#f6f3ee;color:var(--text)}
+.tab[aria-selected="true"],.tab[aria-selected="true"]:hover{background:transparent;color:#fff}
 @media (prefers-reduced-motion:reduce){.tabs::before,.tab{transition:none}}
 .panel{display:none}
 .panel.is-active{display:grid}
