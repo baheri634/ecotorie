@@ -334,9 +334,7 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 .trace__point h3{font-family:var(--title);font-weight:400;font-size:15px;line-height:1.6;margin:0 0 6px;color:#fff}
 .trace__point p{font-weight:400;font-size:1rem;line-height:30px;color:rgba(255,255,255,.8);margin:0}
 @media (min-width:600px){.trace__copy{padding:88px 32px}.trace__points{grid-template-columns:1fr 1fr;gap:32px}}
-/* Wide screens only: full-bleed pinned video. Taller screens keep the uncropped 16:9 band so the text in the footage is never cut. */
-@media (min-aspect-ratio:4/3){.trace__head{display:none}.trace__k2,.trace__t2{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal}.trace__stage{position:sticky;top:0;aspect-ratio:auto;height:100vh;height:100svh}.trace__copy{min-height:100vh;min-height:100svh;display:flex;align-items:center}}
-@media (min-width:1024px){.trace__copy{padding:var(--space) 40px}.trace__intro{max-width:640px;margin-bottom:64px}.trace__points{grid-template-columns:repeat(4,1fr);gap:40px}}
+@media (min-width:1024px){.trace__head{max-width:1280px;margin:0 auto;padding:64px 40px 32px}.trace__copy{padding:48px 40px var(--space)}.trace__intro{max-width:640px;margin-bottom:64px}.trace__points{grid-template-columns:repeat(4,1fr);gap:40px}}
 @media (prefers-reduced-motion:reduce){.trace__point{transition:none}.trace__copy{background:#131313}}
 </style>
 </head>
