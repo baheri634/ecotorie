@@ -169,7 +169,7 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 .faq p{color:var(--text-light);padding:0 40px 20px 0;margin:0}
 
 /* Enquiry form */
-.enquiry-sec{background:#f6f3ee;border-top:1px solid var(--text-lightest)}
+.enquiry-sec{background:#f6f3ee;border-top:1px solid var(--text-lightest);padding:calc(var(--space)*.7) 0}
 .enquiry{display:grid;grid-template-columns:1fr 1fr;gap:40px 80px;align-items:start}
 .enquiry-sec .form-more{margin-bottom:0}
 .enquiry__submit{grid-column:1/-1;text-align:center;border-top:1px solid var(--text-lightest);padding-top:32px}
@@ -330,14 +330,14 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 .flow-arrow{display:block;width:22px;height:22px;margin:16px 0 18px;color:var(--tan)}
 .flow-arrow svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.2;transform:rotate(90deg)}
 @media (min-width:981px){.panel.is-active.cols--flow{flex-direction:row;align-items:flex-start;gap:16px}.cols--flow .col{flex:1 1 0;min-width:0}.flow-arrow{flex:0 0 22px;margin:2px 0 0}.flow-arrow svg{transform:none}}
-/* How It Works spacing: contained, centred steps with room around the arrows */
-.panel.cols--flow{max-width:1120px;margin:56px auto 0;text-align:center;align-items:center}
-.cols--flow .col{max-width:340px}
+/* How It Works: each step in its own card, tan arrows between */
+.panel.cols--flow{max-width:1160px;margin:56px auto 0;text-align:center;align-items:center}
+.cols--flow .col{width:100%;max-width:420px;background:#faf8f5;border:1px solid var(--text-lightest);border-radius:12px;padding:28px 24px}
 .cols--flow .col h3{margin-bottom:8px}
-.cols--flow .col p{color:var(--text-light)}
-.cols--flow .flow-arrow{margin:22px auto 24px}
-.cols--flow~.more{margin-top:56px}
-@media (min-width:981px){.panel.is-active.cols--flow{gap:28px;align-items:flex-start}.cols--flow .col{max-width:none;padding:0 4px}.cols--flow .flow-arrow{margin:3px 0 0}}
+.cols--flow .col p{color:var(--text-light);margin:0}
+.cols--flow .flow-arrow{margin:14px auto}
+.cols--flow~.more{margin-top:48px}
+@media (min-width:981px){.panel.is-active.cols--flow{gap:14px;align-items:stretch}.cols--flow .col{max-width:none;padding:28px 18px}.cols--flow .flow-arrow{margin:0;align-self:center}}
 .cols.cols--chain{display:flex;flex-direction:column;gap:0;container-type:inline-size}
 .chain-arrow{display:block;width:22px;height:22px;margin:22px auto 26px;color:var(--tan)}
 .chain-arrow svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.2;transform:rotate(90deg)}
