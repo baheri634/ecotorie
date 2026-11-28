@@ -354,8 +354,9 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 .trace__video{width:100%;height:100%;object-fit:cover;display:block}
 .trace__shade{position:absolute;inset:0;background:#131313;opacity:0}
 .trace__copy{position:relative;z-index:1;padding:28px 16px 72px}
-.trace__head{padding:48px 16px 24px}
+.trace__head{padding:56px 16px;text-align:center}
 .trace__head .trace__title{margin:0 0 12px}
+.trace__head .trace__lead{max-width:640px;margin:0 auto}
 /* Phones: heading sits above the video, so the copy repeats only the lead and points (visually) */
 .trace__k2,.trace__t2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .trace__inner{width:100%;max-width:1200px;margin:0 auto}
@@ -363,13 +364,14 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 .trace__kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tan);margin:0 0 12px}
 .trace__title{font-family:var(--title);font-weight:400;font-size:19px;line-height:1.6;margin:0 0 14px;color:#fff}
 .trace__lead{font-weight:400;font-size:1rem;line-height:30px;color:rgba(255,255,255,.88);margin:0}
-.trace__points{display:grid;grid-template-columns:1fr;gap:28px}
-.trace__point{border-top:1px solid rgba(210,180,140,.5);padding-top:18px}
+.trace__points{display:grid;grid-template-columns:1fr;gap:0}
+.trace__point{padding:24px 0}
+.trace__point+.trace__point{border-top:1px solid rgba(255,255,255,.16)}
 .trace__point:nth-child(2){transition-delay:.12s}.trace__point:nth-child(3){transition-delay:.24s}.trace__point:nth-child(4){transition-delay:.36s}
 .trace__point h3{font-family:var(--title);font-weight:400;font-size:15px;line-height:1.6;margin:0 0 6px;color:#fff}
 .trace__point p{font-weight:400;font-size:1rem;line-height:30px;color:rgba(255,255,255,.8);margin:0}
-@media (min-width:600px){.trace__copy{padding:88px 32px}.trace__points{grid-template-columns:1fr 1fr;gap:32px}}
-@media (min-width:1024px){.trace__head{max-width:1280px;margin:0 auto;padding:64px 40px 40px}.trace__head .trace__lead{max-width:640px}.trace__copy{padding:48px 40px var(--space)}.trace__intro{max-width:640px;margin-bottom:64px}.trace__points{grid-template-columns:repeat(4,1fr);gap:40px}}
+@media (min-width:600px){.trace__stage{margin:0 32px}.trace__copy{padding:72px 32px}.trace__points{grid-template-columns:1fr 1fr;gap:32px 0}.trace__point,.trace__point+.trace__point{border-top:0;padding:0 28px}.trace__point:nth-child(even){border-left:1px solid rgba(255,255,255,.2)}}
+@media (min-width:1024px){.trace__head{max-width:1280px;margin:0 auto;padding:80px 40px}.trace__stage{max-width:1200px;margin:0 auto;width:calc(100% - 80px)}.trace__copy{padding:48px 40px var(--space)}.trace__intro{max-width:640px;margin-bottom:64px}.trace__points{grid-template-columns:repeat(4,1fr);gap:0}.trace__point{padding:0 32px}.trace__point:first-child{padding-left:0}.trace__point:last-child{padding-right:0}.trace__point+.trace__point{border-left:1px solid rgba(255,255,255,.2)}}
 @media (prefers-reduced-motion:reduce){.trace__point{transition:none}.trace__copy{background:#131313}}
 </style>
 </head>
