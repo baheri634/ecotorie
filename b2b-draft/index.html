@@ -350,7 +350,7 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 .trace__shade{position:absolute;inset:0;background:#131313;opacity:0}
 .trace__copy{position:relative;z-index:1;padding:28px 16px 72px}
 .trace__head{padding:48px 16px 24px}
-.trace__head .trace__title{margin:0}
+.trace__head .trace__title{margin:0 0 12px}
 /* Phones: heading sits above the video, so the copy repeats only the lead and points (visually) */
 .trace__k2,.trace__t2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .trace__inner{width:100%;max-width:1200px;margin:0 auto}
@@ -364,7 +364,7 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 .trace__point h3{font-family:var(--title);font-weight:400;font-size:15px;line-height:1.6;margin:0 0 6px;color:#fff}
 .trace__point p{font-weight:400;font-size:1rem;line-height:30px;color:rgba(255,255,255,.8);margin:0}
 @media (min-width:600px){.trace__copy{padding:88px 32px}.trace__points{grid-template-columns:1fr 1fr;gap:32px}}
-@media (min-width:1024px){.trace__head{max-width:1280px;margin:0 auto;padding:64px 40px 32px}.trace__copy{padding:48px 40px var(--space)}.trace__intro{max-width:640px;margin-bottom:64px}.trace__points{grid-template-columns:repeat(4,1fr);gap:40px}}
+@media (min-width:1024px){.trace__head{max-width:1280px;margin:0 auto;padding:64px 40px 40px}.trace__head .trace__lead{max-width:640px}.trace__copy{padding:48px 40px var(--space)}.trace__intro{max-width:640px;margin-bottom:64px}.trace__points{grid-template-columns:repeat(4,1fr);gap:40px}}
 @media (prefers-reduced-motion:reduce){.trace__point{transition:none}.trace__copy{background:#131313}}
 </style>
 </head>
@@ -432,18 +432,13 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 
   <!-- 2b. LEATHER AND SUSTAINABILITY: facts from Shaaz's 24 Nov 2026 email; catalogue-wide vegetable tanning per Bobby, 28 Nov. Video goes in .trace__video (YouTube unlisted embed or Drive preview iframe). -->
   <section class="trace" aria-labelledby="trace-title">
-    <div class="trace__head" aria-hidden="true"><p class="trace__title">Leather You Can Trace</p></div>
+    <div class="trace__head"><h2 class="trace__title" id="trace-title">Leather You Can Trace</h2><p class="trace__lead">Every hide can be traced back to the farm. Our leather involves no deforestation, and the hides are a byproduct of the meat industry, from animals reared for meat, not for leather.</p></div>
     <div class="trace__stage" aria-hidden="true">
       <video class="trace__video" autoplay muted loop playsinline preload="metadata" poster="assets/tannery-poster.jpg"><source src="https://cdn.shopify.com/videos/c/o/v/d7f5548b9cba4909a6edc74e47eea6bf.mp4" type="video/mp4"></video>
       <div class="trace__shade"></div>
     </div>
     <div class="trace__copy">
       <div class="trace__inner">
-        <div class="trace__intro anim">
-          
-          <h2 class="trace__title trace__t2" id="trace-title">Leather You Can Trace</h2>
-          <p class="trace__lead">Every hide can be traced back to the farm. Our leather involves no deforestation, and the hides are a byproduct of the meat industry, from animals reared for meat, not for leather.</p>
-        </div>
         <div class="trace__points">
           <div class="trace__point anim"><h3>Vegetable Tanned</h3><p>Our entire catalogue is vegetable tanned, with no chromium. Hardware is free of lead, cadmium and nickel.</p></div>
           <div class="trace__point anim"><h3>Upcycled</h3><p>Our own collections use surplus leather and strap offcuts that would otherwise be burnt or sent to landfill.</p></div>
