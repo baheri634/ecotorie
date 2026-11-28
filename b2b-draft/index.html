@@ -191,17 +191,49 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 .mbar{display:none}
 #enquiry{scroll-margin-top:80px}
 
-/* Footer (theme footer, shown for preview only) */
-.footer{border-top:1px solid rgba(19,19,19,.08);padding:64px 0 0}
-.footer__cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.footer h3{font-size:13px;margin-bottom:12px}
-.footer ul{list-style:none;margin:0;padding:0;font-size:12px}
-.footer ul a{text-decoration:none;color:var(--text-light)}
-.footer__bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(19,19,19,.08);margin-top:56px;padding:18px 0;font-size:11px;color:var(--text-lighter)}
-.newsletter{background:var(--bg-dark);padding:72px 0;text-align:center}
-.newsletter p{font-size:12px;color:var(--text-light);max-width:420px;margin:0 auto 24px;line-height:24px}
-.newsletter form{display:flex;gap:12px;max-width:620px;margin:0 auto}
-.newsletter input{flex:1;font:inherit;border:1px solid var(--text-lightest);border-radius:9px;padding:11px 14px;background:#fff}
+/* Footer: mirrors the live ecotorie.com footer (checked 28 Nov 2026). Mobile first. */
+.sfoot{background:#131313;color:rgba(255,255,255,.62);font-size:14px;line-height:1.6;padding:56px 0 0}
+.sfoot a{color:inherit;text-decoration:none}
+.sfoot a:hover{color:#fff}
+.sfoot__brand{padding-bottom:28px}
+.sfoot__logo{font-family:var(--title);font-size:40px;line-height:1;color:#fff;margin:0 0 20px}
+.sfoot__brand p{margin:0 0 22px;max-width:300px}
+.sfoot__social{display:flex;gap:10px}
+.sfoot__social a{width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.sfoot__social svg{width:17px;height:17px}
+.sfoot h3,.sfoot summary{font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin:0}
+.sfoot details{border-top:1px solid rgba(255,255,255,.12)}
+.sfoot details:last-of-type{border-bottom:1px solid rgba(255,255,255,.12)}
+.sfoot summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:20px 0;cursor:pointer}
+.sfoot summary::-webkit-details-marker{display:none}
+.sfoot summary::after{content:"+";font-size:16px;font-weight:300;letter-spacing:0}
+.sfoot details[open] summary::after{content:"\2212"}
+.sfoot ul{list-style:none;margin:0;padding:0 0 18px}
+.sfoot li{padding:5px 0}
+.sfoot__touch{padding:28px 0 8px}
+.sfoot__touch h3{margin-bottom:16px}
+.sfoot__touch a{display:flex;align-items:center;gap:12px;padding:4px 0}
+.sfoot__touch svg{width:15px;height:15px;flex:0 0 15px}
+.sfoot__touch .sfoot__cta{display:inline-block;margin-top:12px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid #fff;padding-bottom:3px}
+.sfoot__bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding:20px 0 28px;display:flex;flex-direction:column;gap:16px;font-size:12px}
+.sfoot__legal{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.sfoot__legal span{display:inline-flex;align-items:center;gap:8px}
+.sfoot__legal svg{width:13px;height:13px}
+.sfoot__pay{display:flex;flex-wrap:wrap;gap:6px}
+.sfoot__pay span{border:1px solid rgba(255,255,255,.25);border-radius:3px;padding:3px 7px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+@media (min-width:768px){
+  .sfoot{padding-top:84px}
+  .sfoot__grid{display:grid;grid-template-columns:1.3fr 1fr 1.15fr 1fr 1fr;gap:32px}
+  .sfoot__brand{padding:0}
+  .sfoot details,.sfoot details:last-of-type{border:0}
+  .sfoot summary{padding:0 0 22px;cursor:default;pointer-events:none}
+  .sfoot summary::after{display:none}
+  .sfoot ul{padding:0}
+  .sfoot__touch{padding:0}
+  .sfoot__touch h3{margin-bottom:22px}
+  .sfoot__bottom{flex-direction:row;justify-content:space-between;align-items:center;margin-top:72px}
+}
+@media (min-width:768px) and (max-width:1023px){.sfoot__grid{grid-template-columns:1fr 1fr 1fr}.sfoot__brand{grid-column:1/-1}}
 
 
 /* ===== v7 additions, built on the theme values above ===== */
@@ -276,8 +308,6 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
   .prods--5{grid-template-columns:repeat(2,1fr)}
   .hero .hero__hook{font-size:26px}
   .logos{gap:16px}
-  .footer__cols{grid-template-columns:1fr}
-  .newsletter form{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){
   .mbar,.hdr-cta{transition:none}
@@ -712,33 +742,27 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 </main>
 
 
-<!-- THEME FOOTER: comes from the live Venue theme on Shopify. Recreated here only so the preview looks real. -->
-<footer class="footer">
+<!-- SITE FOOTER: mirrors the live ecotorie.com footer as of 28 Nov 2026, recreated so the preview looks real. -->
+<footer class="sfoot">
   <div class="container">
-    <div class="footer__cols">
-      <div><h3>Menu</h3><ul>
-        <li><a href="https://www.ecotorie.com/collections">Shop</a></li>
-        <li><a href="https://www.ecotorie.com/collections/best-sellers">Best Sellers</a></li>
-        <li><a href="https://www.ecotorie.com/pages/sustainability">Sustainability</a></li>
-        <li><a href="https://www.ecotorie.com/pages/about-us">About Us</a></li>
-      </ul></div>
-      <div><h3>Menu</h3><ul>
-        <li><a href="https://www.ecotorie.com/pages/contact">Contact Us</a></li>
-        <li><a href="https://www.ecotorie.com/pages/shipping-returns">Shipping &amp; Returns</a></li>
-        <li><a href="https://www.ecotorie.com/pages/privacy-policy">Privacy Policy</a></li>
-        <li><a href="https://www.ecotorie.com/policies/terms-of-service">Terms of Service</a></li>
-      </ul></div>
-      <div><h3>Contact</h3><ul>
-        <li><a href="mailto:support@ecotorie.com">support@ecotorie.com</a></li>
-      </ul></div>
+    <div class="sfoot__grid">
+      <div class="sfoot__brand">
+        <p class="sfoot__logo">écotorie</p>
+        <p>Luxury leather handbags without the guilt. Designed in London, handcrafted in small batches.</p>
+        <div class="sfoot__social"><a href="https://www.instagram.com/ecotorie/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/company/ecotorie" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 10v9M5 5.5v.5M10 19v-9M10 13.5c0-2 1.5-3.5 3.5-3.5S17 11.5 17 13.5V19"/></svg></a></div>
+      </div>
+      <details><summary>Shop</summary><ul><li><a href="https://www.ecotorie.com/collections/leather-goods-and-bags-for-women">Shop All</a></li><li><a href="https://www.ecotorie.com/collections/best-sellers">Best Sellers</a></li><li><a href="https://www.ecotorie.com/collections/crossbody-bags">Crossbody Bags</a></li><li><a href="https://www.ecotorie.com/collections/shoulder-bags">Shoulder Bags</a></li><li><a href="https://www.ecotorie.com/collections/tote-bags">Tote Bags</a></li><li><a href="https://www.ecotorie.com/collections/small-leather-goods">Backpacks</a></li><li><a href="https://www.ecotorie.com/collections/weave">Weaves</a></li><li><a href="https://www.ecotorie.com/collections/leather-wallets-and-card-holders">Small Leather Goods</a></li></ul></details>
+      <details><summary>Sustainability</summary><ul><li><a href="https://www.ecotorie.com/pages/sustainability">Our Approach</a></li><li><a href="https://www.ecotorie.com/pages/building-trust">Building Trust</a></li><li><a href="https://www.ecotorie.com/pages/empowering-communities">Empowering Communities</a></li><li><a href="https://www.ecotorie.com/pages/extending-the-lifecycle">Extending the Lifecycle</a></li><li><a href="https://www.ecotorie.com/pages/preserving-nature">Preserving Nature</a></li><li><a href="https://www.ecotorie.com/pages/sustainable-development-goals">Sustainable Development Goals</a></li><li><a href="https://www.ecotorie.com/pages/future-plans">Future Plans</a></li></ul></details>
+      <details><summary>Customer Care</summary><ul><li><a href="https://www.ecotorie.com/pages/about-us">About Us</a></li><li><a href="https://www.ecotorie.com/pages/contact">Contact Us</a></li><li><a href="https://www.ecotorie.com/pages/shipping-returns">Shipping &amp; Returns</a></li><li><a href="https://www.ecotorie.com/policies/refund-policy">Refund Policy</a></li><li><a href="https://www.ecotorie.com/pages/privacy-policy">Privacy Policy</a></li><li><a href="https://www.ecotorie.com/policies/terms-of-service">Terms of Service</a></li><li><a href="https://www.ecotorie.com/blogs/news">Our Blogs</a></li></ul></details>
+      <div class="sfoot__touch"><h3>Get in touch</h3>
+        <a href="mailto:support@ecotorie.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>support@ecotorie.com</a>
+        <a href="tel:6179920613"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg>617 992 0613</a>
+        <a class="sfoot__cta" href="https://www.ecotorie.com/pages/contact">Contact Us</a>
+      </div>
     </div>
-    <div class="footer__bottom"><span>India (INR ₹)</span><span>Powered by Shopify &nbsp; © 2026, Ecotorie</span></div>
-  </div>
-  <div class="newsletter">
-    <div class="container">
-      <h2 class="title anim">Newsletter</h2>
-      <p>Let your customers know what to expect if they sign up to your mailing list. A discount code or the latest news from your brand.</p>
-      <form onsubmit="return false"><input type="email" placeholder="email@example.com" aria-label="Email"><button class="btn btn--solid" type="submit">Subscribe</button></form>
+    <div class="sfoot__bottom">
+      <div class="sfoot__legal"><span>© 2026 Ecotorie</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>India (INR ₹)</span><a href="https://www.ecotorie.com/pages/privacy-policy">Privacy</a><a href="https://www.ecotorie.com/policies/terms-of-service">Terms</a></div>
+      <div class="sfoot__pay" aria-label="Accepted payments"><span>Amex</span><span>Apple Pay</span><span>Bizum</span><span>G Pay</span><span>Mastercard</span><span>Mbway</span><span>PayPal</span><span>Satispay</span><span>Shop Pay</span><span>Visa</span></div>
     </div>
   </div>
 </footer>
@@ -885,6 +909,9 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
     if(img.complete) run(); else img.addEventListener('load',run);
     var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,200)});
   })();
+  // Footer: columns always open from 768px, accordions on phones
+  (function(){var mq=window.matchMedia('(min-width:768px)'),d=document.querySelectorAll('.sfoot details');
+    function set(){d.forEach(function(x){x.open=mq.matches})} set(); (mq.addEventListener?mq.addEventListener('change',set):mq.addListener(set));})();
   // Show the sticky enquiry prompts after the hero, hide them once the form is reached
   var hero = document.querySelector('.hero'), form = document.getElementById('enquiry'), root = document.documentElement;
   var prompts = document.querySelectorAll('.hdr-cta, .mbar, .mbar a');
