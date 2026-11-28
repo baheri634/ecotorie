@@ -292,10 +292,10 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 .cols--chain .col__num{margin-top:0}
 /* Trace: mobile first, video alone then fades into the copy */
 .trace{position:relative;background:#131313;color:#fff}
-.trace__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.trace__video{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.trace__stage{position:relative;aspect-ratio:16/9;overflow:hidden}
+.trace__video{width:100%;height:100%;object-fit:cover;display:block}
 .trace__shade{position:absolute;inset:0;background:#131313;opacity:0}
-.trace__copy{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:72px 16px}
+.trace__copy{position:relative;z-index:1;padding:56px 16px 72px}
 .trace__inner{width:100%;max-width:1200px;margin:0 auto}
 .trace__intro{margin-bottom:40px}
 .trace__kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--tan);margin:0 0 12px}
@@ -308,6 +308,8 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 .trace__point h3{font-family:var(--title);font-weight:400;font-size:20px;line-height:1.3;margin:0 0 8px;color:#fff}
 .trace__point p{font-weight:300;font-size:1.125rem;line-height:1.7;color:rgba(255,255,255,.8);margin:0}
 @media (min-width:600px){.trace__copy{padding:88px 32px}.trace__points{grid-template-columns:1fr 1fr;gap:32px}}
+/* Wide screens only: full-bleed pinned video. Taller screens keep the uncropped 16:9 band so the text in the footage is never cut. */
+@media (min-aspect-ratio:4/3){.trace__stage{position:sticky;top:0;aspect-ratio:auto;height:100vh;height:100svh}.trace__copy{min-height:100vh;min-height:100svh;display:flex;align-items:center}}
 @media (min-width:1024px){.trace__copy{padding:var(--space) 40px}.trace__intro{max-width:640px;margin-bottom:64px}.trace__title{font-size:39px;letter-spacing:-.585px;margin-bottom:20px}.trace__lead{font-size:1.25rem}.trace__points{grid-template-columns:repeat(4,1fr);gap:40px}.trace__point h3{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.trace__point{transition:none}.trace__copy{background:#131313}}
 </style>
@@ -377,7 +379,7 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
   <!-- 2b. LEATHER AND SUSTAINABILITY: facts from Shaaz's 24 Nov 2026 email; catalogue-wide vegetable tanning per Bobby, 28 Nov. Video goes in .trace__video (YouTube unlisted embed or Drive preview iframe). -->
   <section class="trace" aria-labelledby="trace-title">
     <div class="trace__stage" aria-hidden="true">
-      <video class="trace__video" autoplay muted loop playsinline preload="metadata" poster="assets/tannery-poster.jpg"><source src="assets/tannery.mp4" type="video/mp4"></video>
+      <video class="trace__video" autoplay muted loop playsinline preload="metadata" poster="assets/tannery-poster.jpg"><source src="https://cdn.shopify.com/videos/c/o/v/d7f5548b9cba4909a6edc74e47eea6bf.mp4" type="video/mp4"></video>
       <div class="trace__shade"></div>
     </div>
     <div class="trace__copy">
@@ -763,7 +765,11 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
     var sec=document.querySelector('.trace'), shade=sec&&sec.querySelector('.trace__shade'), copy=sec&&sec.querySelector('.trace__copy');
     if(!sec||!shade||!copy||reduce) return;
     var on=false, tick=false;
-    function upd(){ tick=false; var vh=window.innerHeight, t=copy.getBoundingClientRect().top; var p=(vh-t)/(vh*0.7); shade.style.opacity=Math.max(0,Math.min(1,p)).toFixed(3); }
+    var stage=sec.querySelector('.trace__stage');
+    function upd(){ tick=false; var vh=window.innerHeight, p;
+      if(getComputedStyle(stage).position==='sticky'){ p=(vh-copy.getBoundingClientRect().top)/(vh*0.7); }
+      else { var r=stage.getBoundingClientRect(); p=(60-r.top)/(r.height*0.8); }
+      shade.style.opacity=Math.max(0,Math.min(1,p)).toFixed(3); }
     function onScroll(){ if(on&&!tick){ tick=true; requestAnimationFrame(upd); } }
     if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ on=e[0].isIntersecting; if(on) upd(); }).observe(sec); } else { on=true; }
     window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); upd();
