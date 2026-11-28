@@ -84,11 +84,17 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 .drawer__foot a{color:var(--text-light)}
 
 /* Hero image banner */
-.hero{position:relative;min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden}
+.hero{--hero-shade:.44;--hero-ink:#fff;position:relative;min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--hero-ink);overflow:hidden}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.hero::after{content:"";position:absolute;inset:0;background:rgba(19,19,19,.32)}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(19,19,19,var(--hero-shade))}
+.hero__content{text-shadow:0 1px 10px rgba(0,0,0,.28)}
+.hero.is-ink-dark .hero__content{text-shadow:0 1px 10px rgba(255,255,255,.3)}
+.hero .btn--white{color:var(--hero-ink);box-shadow:inset 0 0 0 1px var(--hero-ink)}
+.hero .btn--white:hover{background:var(--hero-ink);color:#131313;text-shadow:none}
+.hero.is-ink-dark .btn--white:hover{color:#fff}
+.hero .title--white::after{background:var(--hero-ink)}
 .hero__content{position:relative;z-index:1;max-width:620px;padding:0 24px}
-.hero h1{color:#fff;font-size:34px;line-height:1.35}
+.hero h1{color:var(--hero-ink);font-size:34px;line-height:1.35}
 .hero .title{margin-bottom:22px}
 .hero p{font-size:14px;line-height:28px;margin:0 auto 30px;max-width:520px}
 
@@ -199,10 +205,10 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 
 
 /* ===== v7 additions, built on the theme values above ===== */
-.hero .hero__kicker{font-family:var(--body);font-size:11px;letter-spacing:2px;text-transform:uppercase;line-height:1.6;color:rgba(255,255,255,.85);margin:0 0 14px}
+.hero .hero__kicker{font-family:var(--body);font-size:11px;letter-spacing:2px;text-transform:uppercase;line-height:1.6;color:var(--hero-ink);margin:0 0 14px}
 .hero .hero__hook{font-family:var(--title);font-size:34px;line-height:1.35;max-width:none;margin:0 0 22px}
 .hero__ctas{display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap}
-.hero__link{margin-top:0;color:#fff}
+.hero__link{margin-top:0;color:var(--hero-ink)}
 .cols--4{grid-template-columns:repeat(4,1fr);gap:40px}
 .aud{display:grid;grid-template-columns:repeat(3,1fr);gap:72px 40px;margin-top:48px;text-align:left}
 .aud__card{display:block;text-decoration:none}
@@ -841,6 +847,42 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
     counters.forEach(function(c){ c.textContent = '0'; co.observe(c); });
   }
 
+
+  // Hero text colour: sample the image behind each line of hero text (after the overlay),
+  // then pick white or near-black, whichever gives the higher worst-case contrast.
+  (function(){
+    var hero=document.querySelector('.hero'); if(!hero) return;
+    var img=hero.querySelector('img'), parts=hero.querySelectorAll('.hero__kicker,.hero__hook,.hero__content>p:not(.hero__hook),.hero__ctas a');
+    function lin(c){c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)}
+    function run(){
+      try{
+        var W=hero.clientWidth,H=hero.clientHeight,iw=img.naturalWidth,ih=img.naturalHeight; if(!iw||!W) return;
+        var s=Math.max(W/iw,H/ih),dw=iw*s,dh=ih*s,ox=(W-dw)*.5,oy=(H-dh)*.4,k=Math.min(1,480/W);
+        var cv=document.createElement('canvas');cv.width=Math.round(W*k);cv.height=Math.round(H*k);
+        var cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,ox*k,oy*k,dw*k,dh*k);
+        var a=parseFloat(getComputedStyle(hero).getPropertyValue('--hero-shade'))||.44,hr=hero.getBoundingClientRect(),L=[];
+        parts.forEach(function(el){
+          var r=el.getBoundingClientRect(),x=Math.max(0,Math.floor((r.left-hr.left)*k)),y=Math.max(0,Math.floor((r.top-hr.top)*k)),
+              w=Math.min(cv.width-x,Math.ceil(r.width*k)),h=Math.min(cv.height-y,Math.ceil(r.height*k)); if(w<1||h<1) return;
+          var d=cx.getImageData(x,y,w,h).data;
+          for(var i=0;i<d.length;i+=8){
+            var R=d[i]*(1-a)+19*a,G=d[i+1]*(1-a)+19*a,B=d[i+2]*(1-a)+19*a;
+            L.push(.2126*lin(R)+.7152*lin(G)+.0722*lin(B));
+          }
+        });
+        if(!L.length) return;
+        L.sort(function(p,q){return p-q});
+        var hi=L[Math.floor(L.length*.95)],lo=L[Math.floor(L.length*.05)],
+            cw=1.05/(hi+.05),cb=(lo+.05)/(.0065+.05); // near-black #131313 has luminance about .0065
+        var dark=cb>cw;
+        hero.style.setProperty('--hero-ink',dark?'#131313':'#fff');
+        hero.classList.toggle('is-ink-dark',dark);
+        hero.dataset.inkRatio=(dark?cb:cw).toFixed(2);
+      }catch(e){} // keep white on the darkened overlay
+    }
+    if(img.complete) run(); else img.addEventListener('load',run);
+    var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,200)});
+  })();
   // Show the sticky enquiry prompts after the hero, hide them once the form is reached
   var hero = document.querySelector('.hero'), form = document.getElementById('enquiry'), root = document.documentElement;
   var prompts = document.querySelectorAll('.hdr-cta, .mbar, .mbar a');
