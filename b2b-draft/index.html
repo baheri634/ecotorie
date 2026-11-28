@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://www.ecotorie.com/pages/leather-bag-manufacturer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Lora:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&family=Lora:wght@400&display=swap" rel="stylesheet">
 <style>
 /* Values taken from the live écotorie theme (Shopify Venue 18.2.2) */
 :root{
@@ -290,19 +290,24 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 .col__img img{width:100%;height:100%;object-fit:cover}
 .col__img span,.trace__video span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-lighter)}
 .cols--chain .col__num{margin-top:0}
-.trace{background:#131313;color:#fff;padding:var(--space) 20px}
-.trace__grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
-.trace .title{color:#fff}
-.trace__kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--tan);margin:0 0 12px}
-.trace__lead{font-size:1.125rem;line-height:1.7;color:rgba(255,255,255,.85);margin:0 0 28px}
-.trace__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:24px 32px}
-.trace__list li{border-top:1px solid rgba(255,255,255,.2);padding-top:14px;color:rgba(255,255,255,.75);font-size:15px;line-height:1.6}
-.trace__list strong{display:block;color:#fff;font-weight:600;margin-bottom:4px}
-.trace__video{position:relative;aspect-ratio:16/9;background:#2a2a2a;display:flex;align-items:center;justify-content:center}
-.trace__video span{color:rgba(255,255,255,.6)}
-.trace__video iframe,.trace__video video{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media (max-width:980px){.trace__grid{grid-template-columns:1fr;gap:36px}.trace__media{order:-1}}
-@media (max-width:767px){.trace{padding:64px 16px}.trace__list{grid-template-columns:1fr}}
+.trace{position:relative;background:#131313;color:#fff}
+.trace__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.trace__video{width:100%;height:100%;object-fit:cover;display:block}
+.trace__shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.45) 100%)}
+.trace__panels{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh}
+.trace__panel{min-height:90vh;min-height:90svh;display:flex;align-items:center;max-width:1200px;margin:0 auto;padding:0 40px}
+.trace__panel--intro{min-height:100vh;min-height:100svh}
+.trace__panel--r{justify-content:flex-end}
+.trace__card{max-width:440px;padding:32px 34px;background:rgba(19,19,19,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-left:2px solid var(--tan)}
+.trace__panel--intro .trace__card{max-width:560px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:0}
+.trace__kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--tan);margin:0 0 14px}
+.trace__title{font-family:var(--title);font-weight:300;font-size:39px;line-height:1.35;letter-spacing:-.585px;margin:0 0 20px;color:#fff}
+.trace__lead{font-weight:300;font-size:1.25rem;line-height:1.7;color:rgba(255,255,255,.9);margin:0}
+.trace__num{display:block;font-size:12px;letter-spacing:.16em;color:var(--tan);margin-bottom:10px}
+.trace__card h3{font-family:var(--title);font-weight:400;font-size:24px;line-height:1.3;margin:0 0 10px;color:#fff}
+.trace__card p{font-weight:300;font-size:1.125rem;line-height:1.7;color:rgba(255,255,255,.85);margin:0}
+@media (max-width:767px){.trace__panel,.trace__panel--r{justify-content:center;padding:0 16px;min-height:80vh;min-height:80svh}.trace__panel--intro{min-height:100vh;min-height:100svh}.trace__title{font-size:30px}.trace__card{padding:24px 22px}.trace__shade{background:rgba(0,0,0,.45)}}
+@media (prefers-reduced-motion:reduce){.trace__card.anim{transition:none}}
 </style>
 </head>
 <body>
@@ -369,21 +374,20 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 
   <!-- 2b. LEATHER AND SUSTAINABILITY: facts from Shaaz's 24 Nov 2026 email; catalogue-wide vegetable tanning per Bobby, 28 Nov. Video goes in .trace__video (YouTube unlisted embed or Drive preview iframe). -->
   <section class="trace" aria-labelledby="trace-title">
-    <div class="trace__grid">
-      <div class="trace__text anim">
+    <div class="trace__stage" aria-hidden="true">
+      <video class="trace__video" autoplay muted loop playsinline preload="metadata" poster="assets/tannery-poster.jpg"><source src="assets/tannery.mp4" type="video/mp4"></video>
+      <div class="trace__shade"></div>
+    </div>
+    <div class="trace__panels">
+      <div class="trace__panel trace__panel--intro"><div class="trace__card anim">
         <p class="trace__kicker">Traceable Leather</p>
-        <h2 class="title" id="trace-title">Leather You Can Trace</h2>
+        <h2 class="trace__title" id="trace-title">Leather You Can Trace</h2>
         <p class="trace__lead">Every hide can be traced back to the farm. Our leather involves no deforestation, and the hides are a byproduct of the meat industry, from animals reared for meat, not for leather.</p>
-        <ul class="trace__list">
-          <li><strong>Vegetable Tanned</strong>Our entire catalogue is vegetable tanned, with no chromium. Hardware is free of lead, cadmium and nickel.</li>
-          <li><strong>Upcycled</strong>Our own collections use surplus leather and strap offcuts that would otherwise be burnt or sent to landfill.</li>
-          <li><strong>Less Water and Carbon</strong>Each bag made this way avoids about 200 liters of fresh water and about 5 kg of CO2.</li>
-          <li><strong>Considered Packaging</strong>100% recycled card, with an organic cotton dust bag.</li>
-        </ul>
-      </div>
-      <div class="trace__media anim">
-        <div class="trace__video"><video autoplay muted loop playsinline preload="metadata" poster="assets/tannery-poster.jpg" aria-label="écotorie tannery and sourcing film"><source src="assets/tannery.mp4" type="video/mp4"></video></div>
-      </div>
+      </div></div>
+      <div class="trace__panel"><div class="trace__card anim"><span class="trace__num">01</span><h3>Vegetable Tanned</h3><p>Our entire catalogue is vegetable tanned, with no chromium. Hardware is free of lead, cadmium and nickel.</p></div></div>
+      <div class="trace__panel trace__panel--r"><div class="trace__card anim"><span class="trace__num">02</span><h3>Upcycled</h3><p>Our own collections use surplus leather and strap offcuts that would otherwise be burnt or sent to landfill.</p></div></div>
+      <div class="trace__panel"><div class="trace__card anim"><span class="trace__num">03</span><h3>Less Water and Carbon</h3><p>Each bag made this way avoids about 200 liters of fresh water and about 5 kg of CO2.</p></div></div>
+      <div class="trace__panel trace__panel--r"><div class="trace__card anim"><span class="trace__num">04</span><h3>Considered Packaging</h3><p>100% recycled card, with an organic cotton dust bag.</p></div></div>
     </div>
   </section>
 
@@ -747,6 +751,7 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Fade in blocks and draw title bars as they scroll into view
+  if (reduce) { document.querySelectorAll('video[autoplay]').forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); }); }
   var els = document.querySelectorAll('.anim');
   if (!('IntersectionObserver' in window) || reduce) {
     els.forEach(function(el){ el.classList.add('is-in'); });
