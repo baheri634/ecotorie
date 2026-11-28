@@ -145,7 +145,11 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 .prod{text-decoration:none}
 .prod__img{aspect-ratio:1/1;background:var(--bg-dark);overflow:hidden}
 .prod__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.prod__img{position:relative}
 .prod:hover .prod__img img{transform:scale(1.03)}
+/* Hover: model shot fades in over the packshot (only on devices that can hover) */
+.prod__img .prod__alt{position:absolute;inset:0;object-position:50% 62%;opacity:0;transition:opacity .5s ease,transform .6s ease}
+@media (hover:hover){.prod:hover .prod__alt,.prod:focus-visible .prod__alt{opacity:1}}
 .prod__name{font-size:14px;line-height:1.5;margin-top:14px}
 .prod__meta{font-size:12px;color:var(--text-lighter);line-height:1.6;margin-top:2px}
 .more{text-align:center;margin-top:56px}
@@ -585,11 +589,11 @@ html.pl-on .pl{display:flex}
         <h2 class="title">Styles in Focus</h2>
       </div>
       <div class="prods prods--5">
-        <a class="prod anim" href="https://www.ecotorie.com/products/carrie-suede"><div class="prod__img"><img src="assets/style-carrie.webp" alt="Carrie handwoven suede bag" width="640" height="524" loading="lazy"></div><div class="prod__name">Carrie</div><div class="prod__meta">Crossbody and hand bag</div></a>
-        <a class="prod anim" href="https://www.ecotorie.com/products/miranda-suede"><div class="prod__img"><img src="assets/style-miranda.webp" alt="Miranda handwoven suede bag in olive" width="640" height="524" loading="lazy"></div><div class="prod__name">Miranda</div><div class="prod__meta">Suede</div></a>
-        <a class="prod anim" href="https://www.ecotorie.com/products/samantha"><div class="prod__img"><img src="assets/style-samantha.webp" alt="Samantha woven leather bag in black" width="640" height="524" loading="lazy"></div><div class="prod__name">Samantha</div><div class="prod__meta">Woven leather</div></a>
-        <a class="prod anim" href="https://www.ecotorie.com/products/san-angelo-suede"><div class="prod__img"><img src="https://cdn.shopify.com/s/files/1/0345/8301/9651/files/ECO-NSAAS-CHO_1.jpg?v=1786963268&amp;width=800" alt="San Angelo woven suede bag"></div><div class="prod__name">San Angelo</div><div class="prod__meta">Leather and suede</div></a>
-        <a class="prod anim" href="https://www.ecotorie.com/products/san-antonio-leather"><div class="prod__img"><img src="assets/style-san-antonio.webp" alt="San Antonio leather hobo bag" width="800" height="655" loading="lazy"></div><div class="prod__name">San Antonio</div><div class="prod__meta">Leather and suede</div></a>
+        <a class="prod anim" href="https://www.ecotorie.com/products/carrie-suede"><div class="prod__img"><img src="assets/style-carrie.webp" alt="Carrie handwoven suede bag" width="640" height="524" loading="lazy"><img class="prod__alt" src="https://www.ecotorie.com/cdn/shop/files/ECO-NCARS-CHO_6.jpg?v=1786945692&amp;width=800" alt="" aria-hidden="true" width="800" height="976" loading="lazy"></div><div class="prod__name">Carrie</div><div class="prod__meta">Crossbody and hand bag</div></a>
+        <a class="prod anim" href="https://www.ecotorie.com/products/miranda-suede"><div class="prod__img"><img src="assets/style-miranda.webp" alt="Miranda handwoven suede bag in olive" width="640" height="524" loading="lazy"><img class="prod__alt" src="https://www.ecotorie.com/cdn/shop/files/ECO-NMIRS-OLI_5.jpg?v=1786960386&amp;width=800" alt="" aria-hidden="true" width="800" height="976" loading="lazy"></div><div class="prod__name">Miranda</div><div class="prod__meta">Suede</div></a>
+        <a class="prod anim" href="https://www.ecotorie.com/products/samantha"><div class="prod__img"><img src="assets/style-samantha.webp" alt="Samantha woven leather bag in black" width="640" height="524" loading="lazy"><img class="prod__alt" src="https://www.ecotorie.com/cdn/shop/files/ECO-NSAM-BLK_5.jpg?v=1786961696&amp;width=800" alt="" aria-hidden="true" width="800" height="976" loading="lazy"></div><div class="prod__name">Samantha</div><div class="prod__meta">Woven leather</div></a>
+        <a class="prod anim" href="https://www.ecotorie.com/products/san-angelo-suede"><div class="prod__img"><img src="https://cdn.shopify.com/s/files/1/0345/8301/9651/files/ECO-NSAAS-CHO_1.jpg?v=1786963268&amp;width=800" alt="San Angelo woven suede bag"><img class="prod__alt" src="https://www.ecotorie.com/cdn/shop/files/ECO-NSAAS-CHO_5.jpg?v=1786963269&amp;width=800" alt="" aria-hidden="true" width="800" height="976" loading="lazy"></div><div class="prod__name">San Angelo</div><div class="prod__meta">Leather and suede</div></a>
+        <a class="prod anim" href="https://www.ecotorie.com/products/san-antonio-leather"><div class="prod__img"><img src="assets/style-san-antonio.webp" alt="San Antonio leather hobo bag" width="800" height="655" loading="lazy"><img class="prod__alt" src="https://www.ecotorie.com/cdn/shop/files/ECO-NSANL-BRA_5.jpg?v=1786966473&amp;width=800" alt="" aria-hidden="true" width="800" height="976" loading="lazy"></div><div class="prod__name">San Antonio</div><div class="prod__meta">Leather and suede</div></a>
       </div>
     </div>
   </section>
