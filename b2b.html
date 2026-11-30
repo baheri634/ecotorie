@@ -401,6 +401,10 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0}
 @media (min-width:1024px){.trace__head{max-width:1280px;margin:0 auto;padding:80px 40px}.trace__stage{max-width:1200px;margin:0 auto;width:calc(100% - 80px)}.trace__copy{padding:48px 40px var(--space)}.trace__intro{max-width:640px;margin-bottom:64px}.trace__points{grid-template-columns:repeat(4,1fr);gap:0}.trace__point{padding:0 32px}.trace__point:first-child{padding-left:0}.trace__point:last-child{padding-right:0}.trace__point+.trace__point{border-left:1px solid rgba(255,255,255,.2)}}
 @media (min-width:600px) and (max-width:1023px){.trace__point:nth-child(odd){padding-left:0}.trace__point:nth-child(even){padding-right:0}}
 @media (prefers-reduced-motion:reduce){.trace__point{transition:none}.trace__copy{background:#131313}}
+.trace__play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;width:72px;height:72px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#131313;box-shadow:0 4px 18px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.trace__play[hidden]{display:none}.trace__play svg{width:26px;height:26px;fill:currentColor;margin-left:3px}.trace__play.is-playing svg{margin-left:0}
+.trace__play.is-playing{left:auto;top:auto;right:16px;bottom:16px;transform:none;width:44px;height:44px}.trace__play.is-playing svg{width:16px;height:16px}
+.trace__play:hover{background:#fff}.trace__play:focus-visible{outline:2px solid #fff;outline-offset:3px}
 /* PREVIEW LOADER: only shows on the github.io draft (or with ?loader=1). Never shows on Shopify. Remove before going live. */
 .pl{display:none;position:fixed;inset:0;z-index:9999;background:#fff;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .6s ease}
 html.pl-on{overflow:hidden}
@@ -482,9 +486,10 @@ html.pl-on .pl{display:flex}
   <!-- 2b. LEATHER AND SUSTAINABILITY: facts from Shaaz's 24 Nov 2026 email; vegetable-tanned range (not the whole catalogue) per Bobby, 28 Nov. Video goes in .trace__video (YouTube unlisted embed or Drive preview iframe). -->
   <section class="trace" aria-labelledby="trace-title">
     <div class="trace__head"><h2 class="trace__title" id="trace-title">Leather You Can Trace</h2><p class="trace__lead">Every hide can be traced back to the farm. Our leather involves no deforestation, and the hides are a byproduct of the meat industry, from animals reared for meat, not for leather.</p></div>
-    <div class="trace__stage" aria-hidden="true">
-      <video class="trace__video" autoplay muted loop playsinline preload="metadata" poster="assets/tannery-poster.jpg"><source src="https://cdn.shopify.com/videos/c/o/v/d7f5548b9cba4909a6edc74e47eea6bf.mp4" type="video/mp4"></video>
-      <div class="trace__shade"></div>
+    <div class="trace__stage">
+      <video class="trace__video" aria-hidden="true" autoplay muted loop playsinline preload="metadata" poster="assets/tannery-poster.jpg"><source src="https://cdn.shopify.com/videos/c/o/v/d7f5548b9cba4909a6edc74e47eea6bf.mp4" type="video/mp4"></video>
+      <div class="trace__shade" aria-hidden="true"></div>
+      <button class="trace__play" type="button" aria-label="Play video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
     </div>
     <div class="trace__copy">
       <div class="trace__inner">
@@ -881,6 +886,15 @@ html.pl-on .pl{display:flex}
 
   // Fade in blocks and draw title bars as they scroll into view
   if (reduce) { document.querySelectorAll('video[autoplay]').forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); }); }
+  // Reduced motion: the video stays still, with a button to play or pause it
+  if (reduce) { document.querySelectorAll('.trace__play').forEach(function(b){
+    var v=b.parentNode.querySelector('video'); if(!v) return;
+    var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+    function set(playing){ b.classList.toggle('is-playing',playing); b.setAttribute('aria-label',playing?'Pause video':'Play video'); b.innerHTML=playing?PAUSE:PLAY; }
+    b.hidden=false;
+    b.addEventListener('click',function(){ if(v.paused){ var r=v.play(); if(r&&r.catch) r.catch(function(){}); } else { v.pause(); } });
+    v.addEventListener('play',function(){ set(true); }); v.addEventListener('pause',function(){ set(false); });
+  }); }
   // Trace: video shows alone, then fades to dark as the copy scrolls in
   (function(){
     var sec=document.querySelector('.trace'), shade=sec&&sec.querySelector('.trace__shade'), copy=sec&&sec.querySelector('.trace__copy');
